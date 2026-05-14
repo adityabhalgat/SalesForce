@@ -1,0 +1,44 @@
+public class ProductController {
+
+    public Product__c product { get; set; }
+    public Id selectedProductId { get; set; }
+
+    public ProductController() {
+        product = new Product__c();
+    }
+
+    // CREATE + UPDATE
+    public PageReference saveProduct() {
+        if (product.Id == null) {
+            insert product;
+        } else {
+            update product;
+        }
+        product = new Product__c();
+        return null;
+    }
+
+    // READ
+    public List<Product__c> getProducts() {
+        return [
+            SELECT Id, Name, Serial_No__c, Manufacture_Date__c, Expiry_Date__c 
+            FROM Product__c
+        ];
+    }
+
+    // DELETE
+    public PageReference deleteProduct() {
+        delete [SELECT Id FROM Product__c WHERE Id = :selectedProductId];
+        return null;
+    }
+
+    // EDIT
+    public PageReference editProduct() {
+        product = [
+            SELECT Id, Name, Serial_No__c, Manufacture_Date__c, Expiry_Date__c 
+            FROM Product__c 
+            WHERE Id = :selectedProductId
+        ];
+        return null;
+    }
+}

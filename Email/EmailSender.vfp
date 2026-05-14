@@ -1,0 +1,29 @@
+<apex:page controller="EmailServiceExample">
+
+    <apex:form>
+
+        <apex:pageMessages />
+
+        <apex:pageBlock title="Send Email Notification">
+
+            <apex:pageBlockSection columns="1">
+
+                <!-- Email Input -->
+                <apex:inputText value="{!toEmail}" label="Recipient Email"/>
+
+                <!-- Subject -->
+                <apex:inputText value="{!subject}" label="Subject"/>
+
+                <!-- Body -->
+                <apex:inputTextarea value="{!body}" label="Message Body"/>
+
+            </apex:pageBlockSection>
+
+            <!-- SEND BUTTON -->
+            <apex:commandButton value="Send Email" action="{!sendEmailFromUI}" rerender=""/>
+
+        </apex:pageBlock>
+
+    </apex:form>
+
+</apex:page>

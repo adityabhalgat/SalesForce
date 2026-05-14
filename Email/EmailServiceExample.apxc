@@ -1,0 +1,80 @@
+public class EmailServiceExample {
+
+    // WITHOUT ATTACHMENT
+    public static void sendSimpleEmail(String toEmail, String subject, String body) {
+
+        Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
+
+        mail.setToAddresses(new String[] { toEmail });
+        mail.setSubject(subject);
+        mail.setPlainTextBody(body);
+
+        Messaging.sendEmail(new Messaging.SingleEmailMessage[] { mail });
+
+        System.debug('✅ Email Sent Successfully (Without Attachment)');
+    }
+
+    // WITH ATTACHMENT
+    public static void sendEmailWithAttachment(String toEmail, String subject, String body) {
+
+        Messaging.SingleEmailMessage mail = new Messaging.SingleEmailMessage();
+
+        mail.setToAddresses(new String[] { toEmail });
+        mail.setSubject(subject);
+        mail.setPlainTextBody(body);
+
+        // Create attachment
+        Messaging.EmailFileAttachment attachment = new Messaging.EmailFileAttachment();
+        attachment.setFileName('sample.txt');
+        attachment.setBody(Blob.valueOf('This is a sample attachment file'));
+        attachment.setContentType('text/plain');
+
+        mail.setFileAttachments(new Messaging.EmailFileAttachment[] { attachment });
+
+        Messaging.sendEmail(new Messaging.SingleEmailMessage[] { mail });
+
+        System.debug('✅ Email Sent Successfully (With Attachment)');
+    }
+    
+    // UI variables
+    public String toEmail { get; set; }
+    public String subject { get; set; }
+    public String body { get; set; }
+    
+    // Method for Visualforce
+    public PageReference sendEmailFromUI() {
+    
+        // Email validation (basic)
+        if (String.isBlank(toEmail) || !toEmail.contains('@')) {
+            ApexPages.addMessage(
+                new ApexPages.Message(
+                    ApexPages.Severity.ERROR,
+                    '❌ Invalid Email Address'
+                )
+            );
+            return null;
+        }
+    
+        try {
+            // Call existing method
+            EmailServiceExample.sendSimpleEmail(toEmail, subject, body);
+    
+            ApexPages.addMessage(
+                new ApexPages.Message(
+                    ApexPages.Severity.CONFIRM,
+                    '✅ Email Sent Successfully'
+                )
+            );
+    
+        } catch (Exception e) {
+            ApexPages.addMessage(
+                new ApexPages.Message(
+                    ApexPages.Severity.ERROR,
+                    e.getMessage()
+                )
+            );
+        }
+    
+        return null;
+    }
+}

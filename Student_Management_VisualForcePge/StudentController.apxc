@@ -1,0 +1,39 @@
+public class StudentController {
+
+    public Student__c student { get; set; }
+    public Id selectedStudentId { get; set; }
+
+    public StudentController() {
+        student = new Student__c();
+    }
+
+    public PageReference saveStudent() {
+        if (student.Id == null) {
+            insert student;
+        } else {
+            update student;
+        }
+        student = new Student__c();
+        return null;
+    }
+
+    public List<Student__c> getStudents() {
+        return [SELECT Id, Name, Roll_No__c, Class__c, Mobile_No__c FROM Student__c];
+    }
+
+    public PageReference deleteStudent() {
+        if (selectedStudentId != null) {
+            delete [SELECT Id FROM Student__c WHERE Id = :selectedStudentId];
+        }
+        return null;
+    }
+
+    public PageReference editStudent() {
+        if (selectedStudentId != null) {
+            student = [SELECT Id, Name, Roll_No__c, Class__c, Mobile_No__c 
+                       FROM Student__c 
+                       WHERE Id = :selectedStudentId];
+        }
+        return null;
+    }
+}

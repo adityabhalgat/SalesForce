@@ -1,0 +1,66 @@
+<apex:page controller="ProductController">
+
+    <apex:form>
+
+        <apex:pageMessages />
+
+        <!-- JS FUNCTIONS (important for stable delete/edit) -->
+        <apex:actionFunction name="deleteProductJS" 
+                             action="{!deleteProduct}" 
+                             rerender="tableBlock">
+            <apex:param assignTo="{!selectedProductId}" value="" />
+        </apex:actionFunction>
+
+        <apex:actionFunction name="editProductJS" 
+                             action="{!editProduct}" 
+                             rerender="formBlock">
+            <apex:param assignTo="{!selectedProductId}" value="" />
+        </apex:actionFunction>
+
+        <!-- FORM -->
+        <apex:pageBlock title="Product Form" id="formBlock">
+
+            <apex:pageBlockSection columns="1">
+                <apex:inputField value="{!product.Name}" />
+                <apex:inputField value="{!product.Serial_No__c}" />
+                <apex:inputField value="{!product.Manufacture_Date__c}" />
+                <apex:inputField value="{!product.Expiry_Date__c}" />
+            </apex:pageBlockSection>
+
+            <apex:commandButton 
+                value="Save / Update" 
+                action="{!saveProduct}" 
+                rerender="formBlock,tableBlock" />
+
+        </apex:pageBlock>
+
+        <!-- TABLE -->
+        <apex:pageBlock title="Product List" id="tableBlock">
+
+            <apex:pageBlockTable value="{!products}" var="p">
+
+                <apex:column value="{!p.Name}" />
+                <apex:column value="{!p.Serial_No__c}" />
+                <apex:column value="{!p.Manufacture_Date__c}" />
+                <apex:column value="{!p.Expiry_Date__c}" />
+
+                <!-- EDIT -->
+                <apex:column headerValue="Edit">
+                    <apex:commandButton value="Edit"
+                        onclick="editProductJS('{!p.Id}'); return false;" />
+                </apex:column>
+
+                <!-- DELETE -->
+                <apex:column headerValue="Delete">
+                    <apex:commandButton value="Delete"
+                        onclick="if(confirm('Delete this product?')) deleteProductJS('{!p.Id}'); return false;" />
+                </apex:commandButton>
+                </apex:column>
+
+            </apex:pageBlockTable>
+
+        </apex:pageBlock>
+
+    </apex:form>
+
+</apex:page>
