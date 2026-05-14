@@ -1,0 +1,103 @@
+public class BankAccountSystem {
+
+    public static void menu(
+        Integer choice,
+        String name,
+        String email,
+        Date dob,
+        String dept,
+        Id empId
+    ) {
+
+        if(choice == 1) {
+            // ADD
+            Employee__c emp = new Employee__c(
+                Name = name,
+                Email__c = email,
+                Birth_Date__c = dob,
+                Department__c = dept
+            );
+            insert emp;
+            System.debug('✅ Employee Added: ' + emp.Id);
+        }
+
+        else if(choice == 2) {
+            // VIEW
+            List<Employee__c> listEmp = [
+                SELECT Id, Name, Email__c, Birth_Date__c, Department__c 
+                FROM Employee__c
+            ];
+
+            for(Employee__c e : listEmp) {
+                System.debug('----------------------------');
+                System.debug('ID: ' + e.Id);
+                System.debug('Name: ' + e.Name);
+                System.debug('Email: ' + e.Email__c);
+                System.debug('DOB: ' + e.Birth_Date__c);
+                System.debug('Dept: ' + e.Department__c);
+            }
+        }
+
+        else if(choice == 3) {
+            // UPDATE
+            Employee__c emp = [
+                SELECT Id, Department__c 
+                FROM Employee__c 
+                WHERE Id = :empId LIMIT 1
+            ];
+
+            emp.Department__c = dept;
+            update emp;
+
+            System.debug('✅ Updated Successfully');
+        }
+
+        else if(choice == 4) {
+            // DELETE
+            Employee__c emp = [
+                SELECT Id FROM Employee__c 
+                WHERE Id = :empId LIMIT 1
+            ];
+
+            delete emp;
+            System.debug('✅ Deleted Successfully');
+        }
+
+        else {
+            System.debug('❌ Invalid Choice');
+        }
+    }
+}
+
+
+BankAccountSystem.menu(
+    1,
+    'Aditya',
+    'adi@gmail.com',
+    Date.newInstance(2003, 5, 10),
+    'IT',
+    null
+);
+
+
+BankAccountSystem.menu(2, null, null, null, null, null);
+
+
+BankAccountSystem.menu(
+    4,
+    null,
+    null,
+    null,
+    null,
+    'PASTE_EMPLOYEE_ID_HERE'
+);
+
+BankAccountSystem.menu(
+    4,
+    null,
+    null,
+    null,
+    null,
+    'PASTE_EMPLOYEE_ID_HERE'
+);
+
